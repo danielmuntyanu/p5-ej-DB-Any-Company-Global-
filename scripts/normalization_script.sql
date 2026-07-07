@@ -32,18 +32,29 @@ CREATE TABLE cities (
 	FOREIGN KEY (country_code) REFERENCES countries(country_code)
 );
 
+CREATE TABLE food_sales (
+	sale_id INTEGER,
+	food_subcategory_id INTEGER,
+	PRIMARY KEY (sale_id, food_subcategory_id),
+	FOREIGN KEY (sale_id) REFERENCES sales(sale_id),
+	FOREIGN KEY (food_subcategory_id) REFERENCES food_subcategories(food_subcategory_id)
+);
+
+CREATE TABLE cities_sales (
+	sale_id INTEGER,
+	city_id INTEGER,
+	PRIMARY KEY (sale_id, city_id),
+	FOREIGN KEY (sale_id) REFERENCES sales(sale_id),
+	FOREIGN KEY (city_id) REFERENCES cities(city_id)
+);
+
 CREATE TABLE sales (
 	sale_id INTEGER PRIMARY KEY AUTOINCREMENT,
 	date DATE,
 	unit_sales BIGINT,
-	city_id INTEGER,
-	food_subcategory_id INTEGER,
-	FOREIGN KEY (city_id) REFERENCES cities(city_id),
-	FOREIGN KEY (food_subcategory_id) REFERENCES food_subcategories(food_subcategory_id)
+	FOREIGN KEY (sale_id) REFERENCES cities_sales(sale_id),
+	FOREIGN KEY (sale_id) REFERENCES food_sales(sale_id)
 );
-
-
-DROP TABLE sales_not_normalized;
 
 
 
