@@ -8,3 +8,4 @@ CREATE TABLE sales_not_normalized (
     unit_sales BIGINT,
     date DATE
 );
+
